@@ -4,6 +4,9 @@
 	import Heading from '$lib/ui/Heading.svelte';
 	import Menu from '$lib/ui/Menu.svelte';
 
+	// Svelte 5 runes: extract children from $props()
+	const { children } = $props();
+
 	if (browser) {
 		const savedLoggedInUser = localStorage.donation;
 		if (savedLoggedInUser) {
@@ -21,5 +24,6 @@
 		<Menu />
 		<Heading />
 	{/if}
-	<slot />
+
+	{@render children()}
 </div>

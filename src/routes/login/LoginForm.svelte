@@ -17,7 +17,6 @@
 			loggedInUser.name = session.name;
 			loggedInUser.token = session.token;
 			loggedInUser._id = session._id;
-			localStorage.donation = JSON.stringify(loggedInUser);
 			console.log(`Session: ${JSON.stringify(session)}`);
 			goto('/donate');
 		} else {
@@ -28,10 +27,10 @@
 	}
 </script>
 
-<div class="box">
-	{#if message}
-		<Message {message} />
-	{/if}
+{#if message}
+	<Message {message} />
+{/if}
+<form on:submit|preventDefault={login}>
 	<UserCredentials bind:email bind:password />
-	<button onclick={() => login()} class="button">Log In</button>
-</div>
+	<button class="button is-success is-fullwidth">Log In</button>
+</form>

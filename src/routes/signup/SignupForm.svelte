@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import Message from '$lib/ui/Message.svelte';
 	import UserCredentials from '$lib/ui/UserCredentials.svelte';
 	import UserDetails from '$lib/ui/UserDetails.svelte';
-	import Message from '$lib/ui/Message.svelte';
+	import { loggedInUser } from '$lib/runes.svelte';
+	import { donationService } from '$lib/services/donation-service';
 
 	let firstName = $state('');
 	let lastName = $state('');
@@ -11,7 +13,15 @@
 	let message = $state('');
 
 	async function signup() {
-		const success = false;
+		const user = {
+			firstName,
+			lastName,
+			email,
+			password
+		};
+
+		const success = await donationService.signup(user);
+
 		if (success) {
 			goto('/donate');
 		} else {

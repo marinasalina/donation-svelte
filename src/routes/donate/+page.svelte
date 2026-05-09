@@ -8,8 +8,8 @@
 	import DonationList from '$lib/ui/DonationList.svelte';
 
 	subTitle.text = 'Make a Donation';
-	let candidateList: Candidate[] = [];
-	let donations: Donation[] = [];
+	let candidateList = $state<Candidate[]>([]);
+	let donations = $state<Donation[]>([]);
 
 	onMount(async () => {
 		candidateList = await donationService.getCandidates(loggedInUser.token);
